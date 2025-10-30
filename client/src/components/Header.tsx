@@ -64,21 +64,21 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => scrollToSection('portfolio')}
-              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all"
+              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all whitespace-nowrap"
               data-testid="nav-portfolio"
             >
               Работы
             </button>
             <button
               onClick={() => scrollToSection('about')}
-              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all"
+              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all whitespace-nowrap"
               data-testid="nav-about"
             >
               О себе
             </button>
             <button
               onClick={() => scrollToSection('contact')}
-              className="text-sm font-medium px-4 py-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all"
+              className="text-sm font-medium px-4 py-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all whitespace-nowrap"
               data-testid="nav-contact"
             >
               Контакты

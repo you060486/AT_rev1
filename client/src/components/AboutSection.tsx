@@ -134,7 +134,7 @@ export default function AboutSection() {
               return (
                 <div
                   key={skill.id}
-                  className="skill-card group p-6 bg-white rounded-2xl border border-border shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+                  className="skill-card group p-6 bg-white rounded-2xl border border-border shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col"
                   data-testid={`skill-item-${index}`}
                 >
                   <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${colors[index % colors.length]} mb-3 group-hover:scale-110 transition-transform`}>
@@ -142,7 +142,7 @@ export default function AboutSection() {
                   </div>
                   
                   <h3 className="text-lg font-bold mb-1">{skill.title}</h3>
-                  <p className="text-sm text-muted-foreground">{skill.description}</p>
+                  <p className="text-sm text-muted-foreground break-words">{skill.description}</p>
                 </div>
               );
             })}
