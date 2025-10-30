@@ -53,11 +53,11 @@ export default function PortfolioSection() {
     <section
       id="portfolio"
       ref={sectionRef}
-      className="py-24 px-8 bg-muted/30"
+      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-muted/30"
       data-testid="portfolio-section"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="mb-16 space-y-4">
+        <div className="mb-16 space-y-4 text-center">
           <div className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold">
             {content?.sectionBadge || '💼 Портфолио'}
           </div>

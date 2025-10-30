@@ -54,7 +54,7 @@ export default function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-24 px-8 bg-muted/30"
+      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-muted/30"
       data-testid="contact-section"
     >
       <div className="max-w-4xl mx-auto text-center space-y-16">

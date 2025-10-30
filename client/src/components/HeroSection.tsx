@@ -70,7 +70,7 @@ export default function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="min-h-screen flex items-center justify-center px-8 pt-24 pb-16 relative overflow-hidden"
+      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-24 pb-16 relative overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, hsl(210, 40%, 98%) 0%, hsl(220, 40%, 96%) 50%, hsl(190, 40%, 96%) 100%)'
       }}
@@ -158,8 +158,9 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-sm font-medium text-muted-foreground">Scroll</span>
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce" data-testid="scroll-hint">
+        <span className="max-sm:hidden text-sm font-medium text-muted-foreground" data-testid="scroll-hint-desktop">Скролл</span>
+        <span className="sm:hidden text-sm font-medium text-muted-foreground" data-testid="scroll-hint-mobile">Свайп</span>
         <ArrowDown className="w-5 h-5 text-muted-foreground" />
       </div>
     </section>
