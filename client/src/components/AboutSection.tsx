@@ -69,9 +69,9 @@ export default function AboutSection() {
       data-testid="about-section"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:items-start items-center">
           {/* Left: Text content */}
-          <div className="space-y-6">
+          <div className="space-y-6 w-full">
             <div>
               <div className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-4">
                 {content?.sectionBadge || '🎯 Обо мне'}
@@ -149,8 +149,8 @@ export default function AboutSection() {
             })}
           </div>
 
-          {/* Mobile: vertical ladder with overlapping cards */}
-          <div className="sm:hidden flex flex-col -space-y-4">
+          {/* Mobile: cards stacked vertically, centered */}
+          <div className="sm:hidden flex flex-col items-center gap-4">
             {skills.map((skill, index) => {
               const Icon = (Icons as any)[skill.icon] || Sparkles;
               const colors = [
@@ -160,17 +160,10 @@ export default function AboutSection() {
                 'from-emerald-500 to-green-500'
               ];
               
-              // Create ladder effect: shift each card to the right
-              const leftOffset = index * 20; // pixels shift to right
-              
               return (
                 <div
                   key={skill.id}
-                  className="skill-card w-[85%] transition-all duration-300"
-                  style={{ 
-                    marginLeft: `${leftOffset}px`,
-                    zIndex: skills.length - index // higher z-index for cards on top
-                  }}
+                  className="skill-card w-full max-w-sm transition-all duration-300"
                   data-testid={`skill-item-${index}`}
                 >
                   <div className="p-5 bg-white rounded-2xl border border-border shadow-xl flex flex-col">
@@ -178,8 +171,8 @@ export default function AboutSection() {
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     
-                    <h3 className="text-base font-bold mb-1 whitespace-nowrap overflow-hidden text-ellipsis">{skill.title}</h3>
-                    <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis">{skill.description}</p>
+                    <h3 className="text-base font-bold mb-1">{skill.title}</h3>
+                    <p className="text-xs text-muted-foreground line-clamp-2">{skill.description}</p>
                   </div>
                 </div>
               );

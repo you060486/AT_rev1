@@ -44,7 +44,7 @@ const defaultPortfolioContent: PortfolioContent = {
       id: "1",
       title: "Сайт франшизы",
       description: "Корпоративный стиль, подробная информация о компании, форма обратной связи",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80",
+      image: "/attached_assets/generated_images/Task_management_web_app_deee2a27.png",
       tags: ["React", "TypeScript", "Tailwind"],
       link: "#"
     },
@@ -52,16 +52,24 @@ const defaultPortfolioContent: PortfolioContent = {
       id: "2",
       title: "Студия маникюра",
       description: "Минималистичный дизайн, галерея работ, онлайн-запись",
-      image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&auto=format&fit=crop&q=80",
+      image: "/attached_assets/generated_images/E-commerce_website_interface_c582712d.png",
       tags: ["React", "GSAP", "CSS"],
       link: "#"
     },
     {
       id: "3",
-      title: "AI Chat Platform",
-      description: "Платформа для создания AI-ботов с интуитивным интерфейсом",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80",
-      tags: ["React", "WebGL", "AI"],
+      title: "Недвижимость",
+      description: "Портал недвижимости с каталогом объектов и онлайн-показами",
+      image: "/attached_assets/generated_images/Real_estate_listing_platform_f2ed8e91.png",
+      tags: ["React", "Maps API", "WebRTC"],
+      link: "#"
+    },
+    {
+      id: "4",
+      title: "Аналитика соцсетей",
+      description: "Дашборд для анализа активности и роста аудитории",
+      image: "/attached_assets/generated_images/Social_media_analytics_dashboard_e3745270.png",
+      tags: ["React", "Charts", "API"],
       link: "#"
     }
   ]

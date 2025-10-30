@@ -89,11 +89,11 @@ export default function HeroSection() {
             </div>
             
             <h1
-              className="hero-text text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight"
+              className="hero-text text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-tight"
               data-testid="hero-name"
             >
               {content?.mainText || 'Создаю'}
-              <span className="block bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent leading-tight">
                 {content?.highlightText || 'крутые штуки'}
               </span>
               для веба

@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Plus, Trash2, LogOut } from 'lucide-react';
+import { Loader2, Plus, Trash2, LogOut, Upload } from 'lucide-react';
 import type { HeroContent, PortfolioContent, AboutContent, ContactContent, Project, Skill, ContactItem } from '@shared/schema';
 
 export default function DevPanel() {
@@ -304,15 +304,86 @@ export default function DevPanel() {
                         </div>
                         <div>
                           <Label>URL изображения</Label>
-                          <Input
-                            value={project.image}
-                            onChange={(e) => {
-                              const updated = [...portfolioForm.projects];
-                              updated[index] = { ...project, image: e.target.value };
-                              setPortfolioForm({ ...portfolioForm, projects: updated });
-                            }}
-                            data-testid={`input-project-image-${index}`}
-                          />
+                          <div className="flex gap-2">
+                            <Input
+                              value={project.image}
+                              onChange={(e) => {
+                                const updated = [...portfolioForm.projects];
+                                updated[index] = { ...project, image: e.target.value };
+                                setPortfolioForm({ ...portfolioForm, projects: updated });
+                              }}
+                              data-testid={`input-project-image-${index}`}
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="icon"
+                              onClick={() => {
+                                const input = document.createElement('input');
+                                input.type = 'file';
+                                input.accept = 'image/*';
+                                input.onchange = async (e) => {
+                                  const file = (e.target as HTMLInputElement).files?.[0];
+                                  if (file) {
+                                    if (file.size > 5 * 1024 * 1024) {
+                                      toast({ 
+                                        title: 'Ошибка загрузки', 
+                                        description: 'Размер файла не должен превышать 5 МБ',
+                                        variant: 'destructive' 
+                                      });
+                                      return;
+                                    }
+                                    
+                                    const formData = new FormData();
+                                    formData.append('image', file);
+                                    try {
+                                      const response = await fetch('/api/upload', {
+                                        method: 'POST',
+                                        body: formData
+                                      });
+                                      
+                                      if (!response.ok) {
+                                        const error = await response.json();
+                                        toast({ 
+                                          title: 'Ошибка загрузки', 
+                                          description: error.error || 'Не удалось загрузить изображение',
+                                          variant: 'destructive' 
+                                        });
+                                        return;
+                                      }
+                                      
+                                      const data = await response.json();
+                                      if (data.url) {
+                                        const updated = [...portfolioForm.projects];
+                                        updated[index] = { ...project, image: data.url };
+                                        setPortfolioForm({ ...portfolioForm, projects: updated });
+                                        toast({ title: 'Изображение загружено!' });
+                                      } else {
+                                        toast({ 
+                                          title: 'Ошибка загрузки', 
+                                          description: 'URL изображения не получен',
+                                          variant: 'destructive' 
+                                        });
+                                      }
+                                    } catch (error) {
+                                      toast({ 
+                                        title: 'Ошибка загрузки', 
+                                        description: 'Произошла ошибка при загрузке файла',
+                                        variant: 'destructive' 
+                                      });
+                                    }
+                                  }
+                                };
+                                input.click();
+                              }}
+                              data-testid={`button-upload-image-${index}`}
+                            >
+                              <Upload className="w-4 h-4" />
+                            </Button>
+                          </div>
+                          {project.image && (
+                            <img src={project.image} alt="Preview" className="mt-2 w-full h-32 object-cover rounded-md" />
+                          )}
                         </div>
                         <div>
                           <Label>Теги (через запятую)</Label>
