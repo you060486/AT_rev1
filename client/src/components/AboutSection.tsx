@@ -121,7 +121,7 @@ export default function AboutSection() {
             )}
           </div>
 
-          {/* Right: Skills - Desktop grid, Mobile swipe */}
+          {/* Right: Skills - Desktop grid, Mobile vertical ladder */}
           {/* Desktop: grid */}
           <div className="hidden sm:grid grid-cols-2 gap-4">
             {skills.map((skill, index) => {
@@ -149,44 +149,41 @@ export default function AboutSection() {
             })}
           </div>
 
-          {/* Mobile: horizontal swipe carousel with staggered/overlapping cards */}
-          <div className="sm:hidden relative -mx-8 px-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
-            <div className="flex gap-4 pb-4">
-              {skills.map((skill, index) => {
-                const Icon = (Icons as any)[skill.icon] || Sparkles;
-                const colors = [
-                  'from-blue-500 to-cyan-500',
-                  'from-yellow-500 to-orange-500',
-                  'from-orange-500 to-red-500',
-                  'from-emerald-500 to-green-500'
-                ];
-                // Stagger cards vertically
-                const topOffset = index * 12;
-                // Scale cards slightly different
-                const scale = 1 - (index * 0.02);
-                
-                return (
-                  <div
-                    key={skill.id}
-                    className="skill-card flex-shrink-0 w-[75%] snap-start"
-                    style={{ marginTop: `${topOffset}px` }}
-                    data-testid={`skill-item-${index}`}
-                  >
-                    <div 
-                      className="p-5 bg-white rounded-2xl border border-border shadow-lg transition-all duration-300 flex flex-col relative"
-                      style={{ transform: `scale(${scale})`, transformOrigin: 'top left' }}
-                    >
-                      <div className={`inline-flex p-2.5 rounded-xl bg-gradient-to-br ${colors[index % colors.length]} mb-2`}>
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      
-                      <h3 className="text-base font-bold mb-1 whitespace-nowrap overflow-hidden text-ellipsis">{skill.title}</h3>
-                      <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis">{skill.description}</p>
+          {/* Mobile: vertical ladder with overlapping cards */}
+          <div className="sm:hidden flex flex-col -space-y-10">
+            {skills.map((skill, index) => {
+              const Icon = (Icons as any)[skill.icon] || Sparkles;
+              const colors = [
+                'from-blue-500 to-cyan-500',
+                'from-yellow-500 to-orange-500',
+                'from-orange-500 to-red-500',
+                'from-emerald-500 to-green-500'
+              ];
+              
+              // Create ladder effect: shift each card to the right
+              const leftOffset = index * 20; // pixels shift to right
+              
+              return (
+                <div
+                  key={skill.id}
+                  className="skill-card w-[85%] transition-all duration-300"
+                  style={{ 
+                    marginLeft: `${leftOffset}px`,
+                    zIndex: skills.length - index // higher z-index for cards on top
+                  }}
+                  data-testid={`skill-item-${index}`}
+                >
+                  <div className="p-5 bg-white rounded-2xl border border-border shadow-xl flex flex-col">
+                    <div className={`inline-flex p-2.5 rounded-xl bg-gradient-to-br ${colors[index % colors.length]} mb-2 w-fit`}>
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
+                    
+                    <h3 className="text-base font-bold mb-1 whitespace-nowrap overflow-hidden text-ellipsis">{skill.title}</h3>
+                    <p className="text-xs text-muted-foreground whitespace-nowrap overflow-hidden text-ellipsis">{skill.description}</p>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
