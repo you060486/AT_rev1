@@ -1,20 +1,149 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { 
+  type User, 
+  type InsertUser,
+  type HeroContent,
+  type PortfolioContent,
+  type AboutContent,
+  type ContactContent,
+} from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  getHeroContent(): Promise<HeroContent>;
+  updateHeroContent(content: HeroContent): Promise<HeroContent>;
+  
+  getPortfolioContent(): Promise<PortfolioContent>;
+  updatePortfolioContent(content: PortfolioContent): Promise<PortfolioContent>;
+  
+  getAboutContent(): Promise<AboutContent>;
+  updateAboutContent(content: AboutContent): Promise<AboutContent>;
+  
+  getContactContent(): Promise<ContactContent>;
+  updateContactContent(content: ContactContent): Promise<ContactContent>;
 }
+
+const defaultHeroContent: HeroContent = {
+  id: "hero",
+  mainText: "Создаю",
+  highlightText: "крутые штуки",
+  tagline: "Фронтенд разработчик, который превращает идеи в интерактивные веб-приложения",
+  ctaWorkButton: "Посмотреть работы ✨",
+  ctaContactButton: "Написать мне",
+};
+
+const defaultPortfolioContent: PortfolioContent = {
+  id: "portfolio",
+  sectionBadge: "Примеры работ",
+  sectionTitle: "Проекты, которыми я горжусь",
+  projects: [
+    {
+      id: "1",
+      title: "Сайт франшизы",
+      description: "Корпоративный стиль, подробная информация о компании, форма обратной связи",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80",
+      tags: ["React", "TypeScript", "Tailwind"],
+      link: "#"
+    },
+    {
+      id: "2",
+      title: "Студия маникюра",
+      description: "Минималистичный дизайн, галерея работ, онлайн-запись",
+      image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&auto=format&fit=crop&q=80",
+      tags: ["React", "GSAP", "CSS"],
+      link: "#"
+    },
+    {
+      id: "3",
+      title: "AI Chat Platform",
+      description: "Платформа для создания AI-ботов с интуитивным интерфейсом",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=80",
+      tags: ["React", "WebGL", "AI"],
+      link: "#"
+    }
+  ]
+};
+
+const defaultAboutContent: AboutContent = {
+  id: "about",
+  sectionBadge: "Обо мне",
+  sectionTitle: "Создаю с душой",
+  mainParagraph: "Я верю, что хороший код — это не только про технологии, но и про людей. Создаю интерфейсы, которые решают реальные задачи бизнеса.",
+  secondParagraph: "После запуска проекта я допиливаю сайт с точки зрения маркетинга: метрики, A/B тесты, оптимизация конверсии. Потому что круто работающий код должен приносить результат.",
+  rotatingPhrases: [
+    "Быстро, красиво, эффективно",
+    "Фокус на результат бизнеса",
+    "Конверсия и продажи"
+  ],
+  skills: [
+    {
+      id: "1",
+      icon: "Code",
+      title: "Чистый код",
+      description: "Пишу понятный и поддерживаемый код"
+    },
+    {
+      id: "2",
+      icon: "Zap",
+      title: "Скорость",
+      description: "Оптимизирую производительность"
+    },
+    {
+      id: "3",
+      icon: "TrendingUp",
+      title: "Маркетинг",
+      description: "Думаю о конверсии и метриках"
+    },
+    {
+      id: "4",
+      icon: "Target",
+      title: "Результат",
+      description: "Фокус на бизнес-целях"
+    }
+  ]
+};
+
+const defaultContactContent: ContactContent = {
+  id: "contact",
+  sectionBadge: "📬 Связаться",
+  sectionTitle: "Давайте создадим что-то крутое вместе!",
+  sectionSubtitle: "Всегда открыт к интересным проектам и новым знакомствам ✨",
+  contacts: [
+    {
+      id: "1",
+      icon: "Mail",
+      label: "Email",
+      value: "a.rizhov2020@gmail.com",
+      href: "mailto:a.rizhov2020@gmail.com"
+    },
+    {
+      id: "2",
+      icon: "Send",
+      label: "Telegram",
+      value: "@mmm_horosho",
+      href: "https://t.me/mmm_horosho"
+    }
+  ],
+  ctaButtonText: "Написать мне",
+  ctaButtonEmail: "a.rizhov2020@gmail.com"
+};
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private heroContent: HeroContent;
+  private portfolioContent: PortfolioContent;
+  private aboutContent: AboutContent;
+  private contactContent: ContactContent;
 
   constructor() {
     this.users = new Map();
+    this.heroContent = defaultHeroContent;
+    this.portfolioContent = defaultPortfolioContent;
+    this.aboutContent = defaultAboutContent;
+    this.contactContent = defaultContactContent;
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +161,42 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async getHeroContent(): Promise<HeroContent> {
+    return this.heroContent;
+  }
+
+  async updateHeroContent(content: HeroContent): Promise<HeroContent> {
+    this.heroContent = content;
+    return this.heroContent;
+  }
+
+  async getPortfolioContent(): Promise<PortfolioContent> {
+    return this.portfolioContent;
+  }
+
+  async updatePortfolioContent(content: PortfolioContent): Promise<PortfolioContent> {
+    this.portfolioContent = content;
+    return this.portfolioContent;
+  }
+
+  async getAboutContent(): Promise<AboutContent> {
+    return this.aboutContent;
+  }
+
+  async updateAboutContent(content: AboutContent): Promise<AboutContent> {
+    this.aboutContent = content;
+    return this.aboutContent;
+  }
+
+  async getContactContent(): Promise<ContactContent> {
+    return this.contactContent;
+  }
+
+  async updateContactContent(content: ContactContent): Promise<ContactContent> {
+    this.contactContent = content;
+    return this.contactContent;
   }
 }
 
