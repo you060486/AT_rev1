@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { useLocation } from 'wouter';
 import { queryClient, apiRequest } from '@/lib/queryClient';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,12 +9,29 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Plus, Trash2 } from 'lucide-react';
+import { Loader2, Plus, Trash2, LogOut } from 'lucide-react';
 import type { HeroContent, PortfolioContent, AboutContent, ContactContent, Project, Skill, ContactItem } from '@shared/schema';
 
 export default function DevPanel() {
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('hero');
+
+  useEffect(() => {
+    const isAuthenticated = localStorage.getItem('admin_authenticated') === 'true';
+    if (!isAuthenticated) {
+      setLocation('/login');
+    }
+  }, [setLocation]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('admin_authenticated');
+    setLocation('/');
+    toast({
+      title: 'Выход выполнен',
+      description: 'Вы вышли из админ-панели',
+    });
+  };
 
   const { data: heroContent, isLoading: heroLoading } = useQuery<HeroContent>({
     queryKey: ['/api/content/hero'],
@@ -94,9 +112,19 @@ export default function DevPanel() {
   return (
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-5xl mx-auto space-y-8">
-        <div>
-          <h1 className="text-4xl font-bold mb-2" data-testid="text-admin-title">Админ-панель</h1>
-          <p className="text-muted-foreground">Редактирование контента портфолио</p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-4xl font-bold mb-2" data-testid="text-admin-title">Админ-панель</h1>
+            <p className="text-muted-foreground">Редактирование контента портфолио</p>
+          </div>
+          <Button
+            variant="outline"
+            onClick={handleLogout}
+            data-testid="button-logout"
+          >
+            <LogOut className="w-4 h-4 mr-2" />
+            Выйти
+          </Button>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
