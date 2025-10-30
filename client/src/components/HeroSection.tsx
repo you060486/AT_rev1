@@ -1,11 +1,17 @@
 import { useEffect, useRef } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { gsap } from 'gsap';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Code2, Palette, Zap } from 'lucide-react';
+import type { HeroContent } from '@shared/schema';
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const shapeRef = useRef<HTMLDivElement>(null);
+
+  const { data: content } = useQuery<HeroContent>({
+    queryKey: ['/api/content/hero'],
+  });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -86,9 +92,9 @@ export default function HeroSection() {
               className="hero-text text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight"
               data-testid="hero-name"
             >
-              Создаю
+              {content?.mainText || 'Создаю'}
               <span className="block bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
-                крутые штуки
+                {content?.highlightText || 'крутые штуки'}
               </span>
               для веба
             </h1>
@@ -97,7 +103,7 @@ export default function HeroSection() {
               className="hero-text text-xl md:text-2xl text-muted-foreground leading-relaxed font-accent"
               data-testid="hero-tagline"
             >
-              Веб-разработчик, который верит в силу красивого кода и приятного UX
+              {content?.tagline || 'Фронтенд разработчик, который превращает идеи в интерактивные веб-приложения'}
             </p>
           </div>
 
@@ -108,7 +114,7 @@ export default function HeroSection() {
               className="rounded-full px-8 bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:scale-105 transition-all"
               data-testid="button-view-work"
             >
-              Посмотреть работы ✨
+              {content?.ctaWorkButton || 'Посмотреть работы ✨'}
             </Button>
             <Button
               size="lg"
@@ -117,7 +123,7 @@ export default function HeroSection() {
               className="rounded-full px-8 hover:scale-105 transition-all"
               data-testid="button-contact"
             >
-              Написать мне
+              {content?.ctaContactButton || 'Написать мне'}
             </Button>
           </div>
         </div>

@@ -6,6 +6,7 @@ import HeroSection from '@/components/HeroSection';
 import PortfolioSection from '@/components/PortfolioSection';
 import AboutSection from '@/components/AboutSection';
 import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
@@ -26,11 +27,7 @@ export default function Home() {
         <ContactSection />
       </main>
 
-      <footer className="py-12 px-8 border-t border-border">
-        <div className="max-w-7xl mx-auto text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Andrey Ryzhov. Все права защищены.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
