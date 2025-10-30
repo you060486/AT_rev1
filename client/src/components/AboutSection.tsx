@@ -141,8 +141,8 @@ export default function AboutSection() {
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   
-                  <h3 className="text-lg font-bold mb-1">{skill.title}</h3>
-                  <p className="text-sm text-muted-foreground">{skill.description}</p>
+                  <h3 className="text-lg font-bold mb-1 break-words">{skill.title}</h3>
+                  <p className="text-sm text-muted-foreground break-words hyphens-auto" lang="ru">{skill.description}</p>
                 </div>
               );
             })}

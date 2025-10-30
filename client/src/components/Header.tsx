@@ -56,8 +56,8 @@ export default function Header() {
           }
         `}
       >
-        <nav className="flex items-center gap-3 sm:gap-6">
-          <div className="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+        <nav className="flex items-center justify-between w-full gap-3 sm:gap-6">
+          <div className="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent flex-shrink-0">
             AR
           </div>
 
