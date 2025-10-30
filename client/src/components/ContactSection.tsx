@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, Github, Linkedin, Send } from 'lucide-react';
+import { Mail, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,29 +10,15 @@ const contacts = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hey@ryzhov.dev',
-    href: 'mailto:hey@ryzhov.dev',
-    color: 'from-red-500 to-orange-500'
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: '@andreyryzhov',
-    href: 'https://github.com',
-    color: 'from-gray-700 to-gray-900'
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'Andrey Ryzhov',
-    href: 'https://linkedin.com',
-    color: 'from-blue-600 to-blue-800'
+    value: 'a.rizhov2020@gmail.com',
+    href: 'mailto:a.rizhov2020@gmail.com',
+    color: 'from-blue-500 to-cyan-500'
   },
   {
     icon: Send,
     label: 'Telegram',
-    value: '@andreyryzhov',
-    href: 'https://t.me/andreyryzhov',
+    value: '@mmm_horosho',
+    href: 'https://t.me/mmm_horosho',
     color: 'from-sky-400 to-blue-500'
   }
 ];
@@ -129,11 +115,11 @@ export default function ContactSection() {
         <div className="contact-card pt-8">
           <Button
             size="lg"
-            onClick={() => window.location.href = 'mailto:hey@ryzhov.dev'}
-            className="rounded-full px-8 bg-gradient-to-r from-primary via-accent to-secondary hover:shadow-lg hover:scale-105 transition-all text-lg"
+            onClick={() => window.location.href = 'mailto:a.rizhov2020@gmail.com'}
+            className="rounded-full px-8 hover:shadow-lg hover:scale-105 transition-all text-lg"
             data-testid="button-send-message"
           >
-            Написать мне 💌
+            Написать мне
           </Button>
         </div>
       </div>
