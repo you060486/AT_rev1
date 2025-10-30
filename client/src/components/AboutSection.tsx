@@ -71,7 +71,7 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Left: Text content */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div>
               <div className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-4">
                 {content?.sectionBadge || '🎯 Обо мне'}
@@ -97,7 +97,7 @@ export default function AboutSection() {
 
             {/* Animated rotating phrase */}
             {rotatingPhrases.length > 0 && (
-              <div className="relative min-h-[60px] flex items-center">
+              <div className="relative min-h-[60px] flex items-center mt-4" data-testid="rotating-phrase-container">
                 <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary via-accent to-secondary rounded-full" />
                 <div className="pl-8 w-full">
                   {rotatingPhrases.map((phrase, index) => {
@@ -150,7 +150,7 @@ export default function AboutSection() {
           </div>
 
           {/* Mobile: vertical ladder with overlapping cards */}
-          <div className="sm:hidden flex flex-col -space-y-10">
+          <div className="sm:hidden flex flex-col -space-y-4">
             {skills.map((skill, index) => {
               const Icon = (Icons as any)[skill.icon] || Sparkles;
               const colors = [
