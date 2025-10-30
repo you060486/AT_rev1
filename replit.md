@@ -12,13 +12,31 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Updates (October 30, 2025)
 
-**Responsive Design Improvements:**
-- Implemented adaptive scroll hint text in Hero section ("Свайп" on mobile, "Скролл" on desktop)
-- Improved responsive padding across all sections (px-4 on mobile, sm:px-6 on tablet, lg:px-8 on desktop)
-- Centered Portfolio section title for better visual hierarchy
-- Reduced skill card overlap on mobile from 40px to 16px for better readability
-- Added vertical ladder layout for skill cards on mobile with progressive right shift
-- All sections tested and verified on mobile (375x667), tablet (768x1024), and desktop (1920x1080) viewports
+**Mobile Skill Cards Layout Redesign:**
+- Removed ladder effect (progressive right shift) on mobile
+- Skill cards now centered vertically with `items-center` and `max-w-sm`
+- Changed from overlapping layout to clean vertical stack with `gap-4`
+- Animation "Фокус на..." aligned with skill card stack using grid `items-center`
+
+**Hero Section Typography Fix:**
+- Added `leading-tight` to h1 and gradient span to prevent text clipping
+- Letter "и" in "штуки" now displays fully without being cut off
+
+**Admin Panel Image Upload:**
+- Installed multer for file handling with validation (image types only, 5MB max)
+- Created POST `/api/upload` endpoint with proper error handling
+- Added upload button UI in DevPanel for each project with response.ok validation
+- Static file serving configured for `/attached_assets` directory via Express
+
+**Project Images:**
+- Generated 4 AI images for portfolio projects via generate_image_tool
+- Updated default portfolio content in storage.ts with new image paths
+- All images served from `/attached_assets/generated_images/`
+
+**Testing:**
+- Playwright tests passed on mobile (375x667) viewport
+- Verified skill card centering, animation alignment, hero text rendering
+- Confirmed all 4 project images load successfully (naturalWidth: 1408px)
 
 ## System Architecture
 
