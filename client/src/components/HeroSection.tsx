@@ -85,7 +85,7 @@ export default function HeroSection() {
         <div className="space-y-8">
           <div className="space-y-4">
             <div className="hero-text inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-              👋 Привет, я Андрей!
+              {content?.badge || '👋 Привет, я Андрей!'}
             </div>
             
             <h1
@@ -96,7 +96,7 @@ export default function HeroSection() {
               <span className="block bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent leading-tight">
                 {content?.highlightText || 'крутые штуки'}
               </span>
-              для веба
+              {content?.subText || 'для веба'}
             </h1>
 
             <p

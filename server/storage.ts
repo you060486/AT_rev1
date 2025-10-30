@@ -2,6 +2,7 @@ import {
   type User, 
   type InsertUser,
   type HeroContent,
+  type IntroContent,
   type PortfolioContent,
   type AboutContent,
   type ContactContent,
@@ -12,6 +13,9 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  getIntroContent(): Promise<IntroContent>;
+  updateIntroContent(content: IntroContent): Promise<IntroContent>;
   
   getHeroContent(): Promise<HeroContent>;
   updateHeroContent(content: HeroContent): Promise<HeroContent>;
@@ -26,10 +30,19 @@ export interface IStorage {
   updateContactContent(content: ContactContent): Promise<ContactContent>;
 }
 
+const defaultIntroContent: IntroContent = {
+  id: "intro",
+  name: "Andrey Ryzhov",
+  subtitle: "Создаю веб-приложения, которые удивляют и вдохновляют ✨",
+  buttonText: "Погнали! 🚀",
+};
+
 const defaultHeroContent: HeroContent = {
   id: "hero",
+  badge: "👋 Привет, я Андрей!",
   mainText: "Создаю",
   highlightText: "крутые штуки",
+  subText: "для веба",
   tagline: "Фронтенд разработчик, который превращает идеи в интерактивные веб-приложения",
   ctaWorkButton: "Посмотреть работы ✨",
   ctaContactButton: "Написать мне",
@@ -141,6 +154,7 @@ const defaultContactContent: ContactContent = {
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private introContent: IntroContent;
   private heroContent: HeroContent;
   private portfolioContent: PortfolioContent;
   private aboutContent: AboutContent;
@@ -148,6 +162,7 @@ export class MemStorage implements IStorage {
 
   constructor() {
     this.users = new Map();
+    this.introContent = defaultIntroContent;
     this.heroContent = defaultHeroContent;
     this.portfolioContent = defaultPortfolioContent;
     this.aboutContent = defaultAboutContent;
@@ -169,6 +184,15 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async getIntroContent(): Promise<IntroContent> {
+    return this.introContent;
+  }
+
+  async updateIntroContent(content: IntroContent): Promise<IntroContent> {
+    this.introContent = content;
+    return this.introContent;
   }
 
   async getHeroContent(): Promise<HeroContent> {

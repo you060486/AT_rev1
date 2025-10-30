@@ -10,12 +10,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Plus, Trash2, LogOut, Upload } from 'lucide-react';
-import type { HeroContent, PortfolioContent, AboutContent, ContactContent, Project, Skill, ContactItem } from '@shared/schema';
+import type { IntroContent, HeroContent, PortfolioContent, AboutContent, ContactContent, Project, Skill, ContactItem } from '@shared/schema';
 
 export default function DevPanel() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState('hero');
+  const [activeTab, setActiveTab] = useState('intro');
 
   useEffect(() => {
     const isAuthenticated = localStorage.getItem('admin_authenticated') === 'true';
@@ -33,6 +33,10 @@ export default function DevPanel() {
     });
   };
 
+  const { data: introContent, isLoading: introLoading } = useQuery<IntroContent>({
+    queryKey: ['/api/content/intro'],
+  });
+
   const { data: heroContent, isLoading: heroLoading } = useQuery<HeroContent>({
     queryKey: ['/api/content/hero'],
   });
@@ -47,6 +51,16 @@ export default function DevPanel() {
 
   const { data: contactContent, isLoading: contactLoading } = useQuery<ContactContent>({
     queryKey: ['/api/content/contact'],
+  });
+
+  const updateIntroMutation = useMutation({
+    mutationFn: async (data: IntroContent) => {
+      return await apiRequest('PUT', '/api/content/intro', data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/content/intro'] });
+      toast({ title: 'Успешно сохранено!', description: 'Intro секция обновлена' });
+    },
   });
 
   const updateHeroMutation = useMutation({
@@ -89,17 +103,19 @@ export default function DevPanel() {
     },
   });
 
+  const [introForm, setIntroForm] = useState<IntroContent | null>(null);
   const [heroForm, setHeroForm] = useState<HeroContent | null>(null);
   const [portfolioForm, setPortfolioForm] = useState<PortfolioContent | null>(null);
   const [aboutForm, setAboutForm] = useState<AboutContent | null>(null);
   const [contactForm, setContactForm] = useState<ContactContent | null>(null);
 
+  if (!introForm && introContent) setIntroForm(introContent);
   if (!heroForm && heroContent) setHeroForm(heroContent);
   if (!portfolioForm && portfolioContent) setPortfolioForm(portfolioContent);
   if (!aboutForm && aboutContent) setAboutForm(aboutContent);
   if (!contactForm && contactContent) setContactForm(contactContent);
 
-  const isLoading = heroLoading || portfolioLoading || aboutLoading || contactLoading;
+  const isLoading = introLoading || heroLoading || portfolioLoading || aboutLoading || contactLoading;
 
   if (isLoading) {
     return (
@@ -128,12 +144,60 @@ export default function DevPanel() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="intro" data-testid="tab-intro">Intro</TabsTrigger>
             <TabsTrigger value="hero" data-testid="tab-hero">Hero</TabsTrigger>
             <TabsTrigger value="portfolio" data-testid="tab-portfolio">Portfolio</TabsTrigger>
             <TabsTrigger value="about" data-testid="tab-about">About</TabsTrigger>
             <TabsTrigger value="contact" data-testid="tab-contact">Contact</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="intro" className="space-y-4">
+            {introForm && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Intro секция</CardTitle>
+                  <CardDescription>Первая плашка при загрузке сайта</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="intro-name">Имя</Label>
+                    <Input
+                      id="intro-name"
+                      value={introForm.name}
+                      onChange={(e) => setIntroForm({ ...introForm, name: e.target.value })}
+                      data-testid="input-intro-name"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="intro-subtitle">Подзаголовок</Label>
+                    <Input
+                      id="intro-subtitle"
+                      value={introForm.subtitle}
+                      onChange={(e) => setIntroForm({ ...introForm, subtitle: e.target.value })}
+                      data-testid="input-intro-subtitle"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="intro-buttonText">Текст кнопки</Label>
+                    <Input
+                      id="intro-buttonText"
+                      value={introForm.buttonText}
+                      onChange={(e) => setIntroForm({ ...introForm, buttonText: e.target.value })}
+                      data-testid="input-intro-buttonText"
+                    />
+                  </div>
+                  <Button
+                    onClick={() => updateIntroMutation.mutate(introForm)}
+                    disabled={updateIntroMutation.isPending}
+                    data-testid="button-save-intro"
+                  >
+                    {updateIntroMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Сохранить'}
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
 
           <TabsContent value="hero" className="space-y-4">
             {heroForm && (
@@ -143,6 +207,15 @@ export default function DevPanel() {
                   <CardDescription>Главная секция сайта</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="hero-badge">Бейдж</Label>
+                    <Input
+                      id="hero-badge"
+                      value={heroForm.badge}
+                      onChange={(e) => setHeroForm({ ...heroForm, badge: e.target.value })}
+                      data-testid="input-hero-badge"
+                    />
+                  </div>
                   <div>
                     <Label htmlFor="hero-mainText">Основной текст</Label>
                     <Input
@@ -159,6 +232,15 @@ export default function DevPanel() {
                       value={heroForm.highlightText}
                       onChange={(e) => setHeroForm({ ...heroForm, highlightText: e.target.value })}
                       data-testid="input-hero-highlightText"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="hero-subText">Текст после выделенного</Label>
+                    <Input
+                      id="hero-subText"
+                      value={heroForm.subText}
+                      onChange={(e) => setHeroForm({ ...heroForm, subText: e.target.value })}
+                      data-testid="input-hero-subText"
                     />
                   </div>
                   <div>

@@ -19,11 +19,20 @@ export type User = typeof users.$inferSelect;
 
 export const heroContentSchema = z.object({
   id: z.string().default("hero"),
+  badge: z.string(),
   mainText: z.string(),
   highlightText: z.string(),
+  subText: z.string(),
   tagline: z.string(),
   ctaWorkButton: z.string(),
   ctaContactButton: z.string(),
+});
+
+export const introContentSchema = z.object({
+  id: z.string().default("intro"),
+  name: z.string(),
+  subtitle: z.string(),
+  buttonText: z.string(),
 });
 
 export const projectSchema = z.object({
@@ -78,6 +87,7 @@ export const contactContentSchema = z.object({
 });
 
 export type HeroContent = z.infer<typeof heroContentSchema>;
+export type IntroContent = z.infer<typeof introContentSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type PortfolioContent = z.infer<typeof portfolioContentSchema>;
 export type Skill = z.infer<typeof skillSchema>;

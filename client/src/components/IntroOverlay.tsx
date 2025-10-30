@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { gsap } from 'gsap';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
+import type { IntroContent } from '@shared/schema';
 
 interface IntroOverlayProps {
   onComplete: () => void;
@@ -11,6 +13,10 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [isAnimatingOut, setIsAnimatingOut] = useState(false);
+
+  const { data: content } = useQuery<IntroContent>({
+    queryKey: ['/api/content/intro'],
+  });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -94,13 +100,13 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
           <div className="intro-text flex items-center gap-3">
             <Sparkles className="w-8 h-8 text-yellow-300" />
             <h1 className="text-5xl font-bold tracking-tight text-white">
-              Andrey Ryzhov
+              {content?.name || 'Andrey Ryzhov'}
             </h1>
           </div>
           
           <div className="intro-text">
             <p className="text-xl text-white/90 leading-relaxed">
-              Создаю веб-приложения, которые удивляют и вдохновляют ✨
+              {content?.subtitle || 'Создаю веб-приложения, которые удивляют и вдохновляют ✨'}
             </p>
           </div>
 
@@ -112,7 +118,7 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
               className="min-w-[200px] rounded-full bg-white text-primary hover:bg-white/90 hover:scale-105 transition-all shadow-lg"
               data-testid="button-enter"
             >
-              Погнали! 🚀
+              {content?.buttonText || 'Погнали! 🚀'}
             </Button>
           </div>
         </div>

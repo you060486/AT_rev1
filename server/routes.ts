@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
+  introContentSchema,
   heroContentSchema,
   portfolioContentSchema,
   aboutContentSchema,
@@ -40,6 +41,25 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  app.get("/api/content/intro", async (req, res) => {
+    try {
+      const content = await storage.getIntroContent();
+      res.json(content);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch intro content" });
+    }
+  });
+
+  app.put("/api/content/intro", async (req, res) => {
+    try {
+      const validated = introContentSchema.parse(req.body);
+      const content = await storage.updateIntroContent(validated);
+      res.json(content);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid intro content data" });
+    }
+  });
+
   app.get("/api/content/hero", async (req, res) => {
     try {
       const content = await storage.getHeroContent();

@@ -23,11 +23,18 @@ Preferred communication style: Simple, everyday language.
 - Added `leading-tight` to h1 and gradient span to prevent text clipping
 - Letter "и" in "штуки" now displays fully without being cut off
 
-**Admin Panel Image Upload:**
-- Installed multer for file handling with validation (image types only, 5MB max)
+**Admin Panel Enhancements:**
+- **Image Upload**: Installed multer for file handling with validation (image types only, 5MB max)
 - Created POST `/api/upload` endpoint with proper error handling
 - Added upload button UI in DevPanel for each project with response.ok validation
 - Static file serving configured for `/attached_assets` directory via Express
+
+**Full Content Editability:**
+- Added Intro content schema and API routes (`/api/content/intro`)
+- New "Intro" tab in admin panel for first overlay editing (name, subtitle, button text)
+- Expanded Hero content schema with `badge` and `subText` fields
+- All hardcoded texts now editable: intro overlay, hero badge, "для веба" text
+- IntroOverlay and HeroSection components now fetch content from API
 
 **Project Images:**
 - Generated 4 AI images for portfolio projects via generate_image_tool
