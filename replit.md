@@ -42,6 +42,10 @@ Preferred communication style: Simple, everyday language.
 - All images served from `/attached_assets/generated_images/`
 - Latest: AI Chat Platform interface (futuristic holographic UI with neural network visualization)
 
+**Branding:**
+- Generated AR logo favicon (minimalist blue letters on white background)
+- Replaced client/public/favicon.png with custom AR logo design
+
 **Testing:**
 - Playwright tests passed on mobile (375x667) viewport
 - Verified skill card centering, animation alignment, hero text rendering
