@@ -6,61 +6,33 @@ import { Button } from '@/components/ui/button';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// TODO: remove mock data - replace with real projects
 const projects = [
   {
     id: 1,
-    title: 'E-Commerce Platform',
-    category: 'Full-Stack',
-    description: 'Современная платформа электронной коммерции',
-    tech: ['React', 'Node.js', 'PostgreSQL'],
-    gradient: 'from-violet-500 to-purple-500',
+    title: 'Сайт франшизы',
+    category: 'Корпоративный сайт',
+    description: 'Презентационный веб-сайт для франшизы в строгом корпоративном стиле',
+    tech: ['React', 'TypeScript', 'Tailwind CSS'],
+    gradient: 'from-slate-600 to-blue-700',
     size: 'large' // col-span-8
   },
   {
     id: 2,
-    title: 'Analytics Dashboard',
-    category: 'Data Viz',
-    description: 'Интерактивная панель аналитики',
-    tech: ['TypeScript', 'D3.js', 'WebSocket'],
-    gradient: 'from-blue-500 to-cyan-500',
+    title: 'Студия маникюра',
+    category: 'Лендинг',
+    description: 'Минималистичный веб-сайт для мастера маникюра с онлайн-записью',
+    tech: ['Next.js', 'Framer Motion', 'Supabase'],
+    gradient: 'from-cyan-400 to-blue-500',
     size: 'medium' // col-span-4
   },
   {
     id: 3,
-    title: 'Social Network',
+    title: 'AI Chat Platform',
     category: 'Web App',
-    description: 'Социальная сеть с фокусом на приватность',
-    tech: ['Next.js', 'GraphQL', 'MongoDB'],
-    gradient: 'from-pink-500 to-rose-500',
-    size: 'medium' // col-span-4
-  },
-  {
-    id: 4,
-    title: 'AI Chat Interface',
-    category: 'ML',
-    description: 'Интеллектуальный чат-интерфейс',
-    tech: ['Python', 'FastAPI', 'OpenAI'],
-    gradient: 'from-emerald-500 to-green-500',
+    description: 'Веб-приложение с доступом к ИИ чат-ботам, недоступным в РФ',
+    tech: ['React', 'Node.js', 'OpenAI API', 'WebSocket'],
+    gradient: 'from-orange-500 to-red-500',
     size: 'large' // col-span-8
-  },
-  {
-    id: 5,
-    title: 'Project Management',
-    category: 'SaaS',
-    description: 'Инструмент для управления проектами',
-    tech: ['React', 'Express', 'Tailwind'],
-    gradient: 'from-amber-500 to-orange-500',
-    size: 'medium' // col-span-6
-  },
-  {
-    id: 6,
-    title: 'Video Streaming',
-    category: 'Media',
-    description: 'Платформа для потокового видео',
-    tech: ['React', 'FFmpeg', 'HLS'],
-    gradient: 'from-indigo-500 to-blue-500',
-    size: 'medium' // col-span-6
   }
 ];
 
@@ -124,7 +96,7 @@ export default function PortfolioSection() {
             className="text-5xl md:text-6xl font-bold tracking-tight"
             data-testid="portfolio-title"
           >
-            Избранные работы
+            Примеры работ
           </h2>
         </div>
 
