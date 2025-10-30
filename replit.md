@@ -10,6 +10,16 @@ The application follows a full-stack architecture with Express.js backend, thoug
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Updates (October 30, 2025)
+
+**Responsive Design Improvements:**
+- Implemented adaptive scroll hint text in Hero section ("Свайп" on mobile, "Скролл" on desktop)
+- Improved responsive padding across all sections (px-4 on mobile, sm:px-6 on tablet, lg:px-8 on desktop)
+- Centered Portfolio section title for better visual hierarchy
+- Reduced skill card overlap on mobile from 40px to 16px for better readability
+- Added vertical ladder layout for skill cards on mobile with progressive right shift
+- All sections tested and verified on mobile (375x667), tablet (768x1024), and desktop (1920x1080) viewports
+
 ## System Architecture
 
 ### Frontend Architecture
