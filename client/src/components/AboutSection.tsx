@@ -142,7 +142,7 @@ export default function AboutSection() {
                   </div>
                   
                   <h3 className="text-lg font-bold mb-1">{skill.title}</h3>
-                  <p className="text-sm text-muted-foreground break-words">{skill.description}</p>
+                  <p className="text-sm text-muted-foreground">{skill.description}</p>
                 </div>
               );
             })}
