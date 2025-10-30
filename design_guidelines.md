@@ -6,6 +6,8 @@
 
 **Core Philosophy**: "Show personality through interaction" - let playful design demonstrate technical skill while maintaining professional trust.
 
+**Color Philosophy**: Masculine, tech-forward palette—deep blues (hsl 220°, primary), vibrant oranges (hsl 30°, secondary), and cyan accents (hsl 190°). Avoids pink/purple tones while maintaining the playful, energetic vibe of the luni.app reference.
+
 ---
 
 ## Typography System

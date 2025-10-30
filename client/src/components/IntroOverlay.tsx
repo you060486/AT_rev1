@@ -78,7 +78,7 @@ export default function IntroOverlay({ onComplete }: IntroOverlayProps) {
       ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
       style={{
-        background: 'linear-gradient(135deg, hsl(260, 80%, 55%) 0%, hsl(320, 70%, 60%) 100%)'
+        background: 'linear-gradient(135deg, hsl(220, 90%, 50%) 0%, hsl(190, 85%, 45%) 100%)'
       }}
       data-testid="intro-overlay"
     >

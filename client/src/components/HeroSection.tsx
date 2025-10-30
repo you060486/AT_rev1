@@ -66,7 +66,7 @@ export default function HeroSection() {
       ref={heroRef}
       className="min-h-screen flex items-center justify-center px-8 pt-24 pb-16 relative overflow-hidden"
       style={{
-        background: 'linear-gradient(135deg, hsl(250, 100%, 99%) 0%, hsl(260, 60%, 96%) 50%, hsl(320, 60%, 96%) 100%)'
+        background: 'linear-gradient(135deg, hsl(210, 40%, 98%) 0%, hsl(220, 40%, 96%) 50%, hsl(190, 40%, 96%) 100%)'
       }}
       data-testid="hero-section"
     >
