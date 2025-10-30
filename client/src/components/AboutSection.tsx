@@ -97,15 +97,15 @@ export default function AboutSection() {
 
             {/* Animated rotating phrase */}
             {rotatingPhrases.length > 0 && (
-              <div className="relative min-h-[60px] flex items-center mt-4" data-testid="rotating-phrase-container">
-                <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary via-accent to-secondary rounded-full" />
-                <div className="pl-8 w-full">
+              <div className="relative min-h-[60px] flex items-center mt-4 sm:justify-start justify-center" data-testid="rotating-phrase-container">
+                <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary via-accent to-secondary rounded-full hidden sm:block" />
+                <div className="sm:pl-8 w-full">
                   {rotatingPhrases.map((phrase, index) => {
                     const colors = ['text-primary', 'text-accent', 'text-secondary'];
                     return (
                       <div
                         key={index}
-                        className={`flex items-center gap-3 absolute transition-all duration-700 ${
+                        className={`flex items-center justify-center sm:justify-start gap-3 absolute transition-all duration-700 ${
                           index === currentPhraseIndex
                             ? 'opacity-100 translate-y-0'
                             : 'opacity-0 translate-y-4 pointer-events-none'

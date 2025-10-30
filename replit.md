@@ -16,7 +16,8 @@ Preferred communication style: Simple, everyday language.
 - Removed ladder effect (progressive right shift) on mobile
 - Skill cards now centered vertically with `items-center` and `max-w-sm`
 - Changed from overlapping layout to clean vertical stack with `gap-4`
-- Animation "Фокус на..." aligned with skill card stack using grid `items-center`
+- Animation "Фокус на..." centered on mobile, aligned with skill cards
+- Left gradient bar hidden on mobile (`hidden sm:block`)
 
 **Hero Section Typography Fix:**
 - Added `leading-tight` to h1 and gradient span to prevent text clipping
