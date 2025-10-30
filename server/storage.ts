@@ -71,10 +71,10 @@ const defaultPortfolioContent: PortfolioContent = {
     },
     {
       id: "3",
-      title: "Недвижимость",
-      description: "Портал недвижимости с каталогом объектов и онлайн-показами",
-      image: "/attached_assets/generated_images/Real_estate_listing_platform_f2ed8e91.png",
-      tags: ["React", "Maps API", "WebRTC"],
+      title: "AI Chat Platform",
+      description: "Платформа для создания AI-ботов с интуитивным интерфейсом",
+      image: "/attached_assets/generated_images/AI_chat_platform_interface_3de20da2.png",
+      tags: ["React", "WebGL", "AI"],
       link: "#"
     },
     {
