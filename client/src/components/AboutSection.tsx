@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Code2, Zap, Users, Target } from 'lucide-react';
+import { Code2, Zap, Users, Target, Heart, Coffee } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,57 +9,48 @@ const skills = [
   {
     icon: Code2,
     title: 'Чистый код',
-    description: 'Пишу читаемый, поддерживаемый код, который работает годами'
+    description: 'Пишу код, который приятно читать и легко поддерживать',
+    color: 'from-blue-500 to-cyan-500'
   },
   {
     icon: Zap,
-    title: 'Производительность',
-    description: 'Оптимизирую каждый байт для максимальной скорости работы'
+    title: 'Скорость',
+    description: 'Каждая миллисекунда важна — оптимизирую по максимуму',
+    color: 'from-yellow-500 to-orange-500'
   },
   {
     icon: Users,
-    title: 'Командная работа',
-    description: 'Эффективно работаю в команде, делюсь знаниями'
+    title: 'Команда',
+    description: 'Делюсь знаниями и расту вместе с другими',
+    color: 'from-purple-500 to-pink-500'
   },
   {
     icon: Target,
-    title: 'Фокус на результат',
-    description: 'Решаю бизнес-задачи, а не просто пишу код'
+    title: 'Результат',
+    description: 'Решаю задачи бизнеса, а не просто делаю красиво',
+    color: 'from-emerald-500 to-green-500'
   }
 ];
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(leftRef.current, {
+      gsap.from(titleRef.current, {
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 70%',
-          end: 'top 40%',
+          start: 'top 80%',
+          end: 'top 50%',
           scrub: 1
         },
         opacity: 0,
-        x: -100,
+        y: 60,
         ease: 'power3.out'
       });
 
-      gsap.from(rightRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-          end: 'top 40%',
-          scrub: 1
-        },
-        opacity: 0,
-        x: 100,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.skill-item', {
+      gsap.from('.skill-card', {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 60%',
@@ -67,7 +58,7 @@ export default function AboutSection() {
           scrub: 1
         },
         opacity: 0,
-        y: 50,
+        y: 40,
         stagger: 0.1,
         ease: 'power3.out'
       });
@@ -80,54 +71,53 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="min-h-screen py-24 px-8 bg-muted/30"
+      className="py-24 px-8"
       data-testid="about-section"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div ref={leftRef} className="space-y-8">
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight" data-testid="about-title">
-              Подход к работе
-            </h2>
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-16 max-w-3xl">
+          <div className="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-4">
+            🎯 Подход к работе
+          </div>
+          <h2
+            ref={titleRef}
+            className="text-5xl md:text-6xl font-bold tracking-tight mb-6"
+            data-testid="about-title"
+          >
+            Создаю с душой
+          </h2>
+          
+          <div className="space-y-4 text-lg text-muted-foreground">
+            <p>
+              Я верю, что хороший код — это не просто рабочий код. Это код, который решает настоящие проблемы, работает быстро и не вызывает головной боли через полгода.
+            </p>
             
-            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-              <p>
-                Я верю, что качественный код — это не просто рабочий код. Это код, который решает реальные бизнес-задачи, легко поддерживается и масштабируется.
-              </p>
-              
-              <p>
-                Каждый проект — это возможность создать нечто значимое. Я не ищу легких путей, а выбираю правильные решения, даже если они требуют больше времени.
-              </p>
-
-              <p className="font-accent font-medium text-foreground text-xl">
-                Результат говорит сам за себя — мои проекты работают и приносят пользу.
-              </p>
-            </div>
+            <p className="text-xl font-accent font-semibold text-foreground flex items-center gap-2">
+              <Heart className="w-5 h-5 text-accent inline" />
+              Делаю с любовью, пью много кофе
+              <Coffee className="w-5 h-5 text-amber-500 inline" />
+            </p>
           </div>
+        </div>
 
-          <div ref={rightRef} className="space-y-6">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
-              return (
-                <div
-                  key={index}
-                  className="skill-item flex gap-6 p-6 rounded-md border border-border bg-background hover-elevate transition-all"
-                  data-testid={`skill-item-${index}`}
-                >
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center">
-                      <Icon className="w-6 h-6 text-primary" />
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-bold">{skill.title}</h3>
-                    <p className="text-muted-foreground">{skill.description}</p>
-                  </div>
+        <div className="grid sm:grid-cols-2 gap-6">
+          {skills.map((skill, index) => {
+            const Icon = skill.icon;
+            return (
+              <div
+                key={index}
+                className="skill-card group p-8 bg-white rounded-3xl border border-border shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+                data-testid={`skill-item-${index}`}
+              >
+                <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${skill.color} mb-4 group-hover:scale-110 transition-transform`}>
+                  <Icon className="w-8 h-8 text-white" />
                 </div>
-              );
-            })}
-          </div>
+                
+                <h3 className="text-2xl font-bold mb-2">{skill.title}</h3>
+                <p className="text-muted-foreground">{skill.description}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

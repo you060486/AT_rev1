@@ -10,26 +10,30 @@ const contacts = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'andrey@ryzhov.dev',
-    href: 'mailto:andrey@ryzhov.dev'
+    value: 'hey@ryzhov.dev',
+    href: 'mailto:hey@ryzhov.dev',
+    color: 'from-red-500 to-orange-500'
   },
   {
     icon: Github,
     label: 'GitHub',
-    value: 'github.com/andreyryzhov',
-    href: 'https://github.com'
+    value: '@andreyryzhov',
+    href: 'https://github.com',
+    color: 'from-gray-700 to-gray-900'
   },
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/andreyryzhov',
-    href: 'https://linkedin.com'
+    value: 'Andrey Ryzhov',
+    href: 'https://linkedin.com',
+    color: 'from-blue-600 to-blue-800'
   },
   {
     icon: Send,
     label: 'Telegram',
     value: '@andreyryzhov',
-    href: 'https://t.me/andreyryzhov'
+    href: 'https://t.me/andreyryzhov',
+    color: 'from-sky-400 to-blue-500'
   }
 ];
 
@@ -47,11 +51,11 @@ export default function ContactSection() {
           scrub: 1
         },
         opacity: 0,
-        y: 100,
+        y: 60,
         ease: 'power3.out'
       });
 
-      gsap.from('.contact-item', {
+      gsap.from('.contact-card', {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 70%',
@@ -59,8 +63,8 @@ export default function ContactSection() {
           scrub: 1
         },
         opacity: 0,
-        y: 50,
-        stagger: 0.15,
+        y: 40,
+        stagger: 0.1,
         ease: 'power3.out'
       });
     }, sectionRef);
@@ -72,19 +76,27 @@ export default function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="min-h-screen py-24 px-8 flex items-center"
+      className="py-24 px-8 bg-muted/30"
       data-testid="contact-section"
     >
-      <div className="max-w-4xl mx-auto w-full text-center space-y-16">
-        <h2
-          ref={titleRef}
-          className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight"
-          data-testid="contact-title"
-        >
-          Давайте работать вместе
-        </h2>
+      <div className="max-w-4xl mx-auto text-center space-y-16">
+        <div>
+          <div className="inline-block px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-semibold mb-4">
+            📬 Связаться
+          </div>
+          <h2
+            ref={titleRef}
+            className="text-5xl md:text-6xl font-bold tracking-tight mb-4"
+            data-testid="contact-title"
+          >
+            Давайте создадим что-то крутое вместе!
+          </h2>
+          <p className="text-xl text-muted-foreground">
+            Всегда открыт к интересным проектам и новым знакомствам ✨
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {contacts.map((contact, index) => {
             const Icon = contact.icon;
             return (
@@ -93,16 +105,18 @@ export default function ContactSection() {
                 href={contact.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-item group"
+                className="contact-card group block"
                 data-testid={`contact-link-${index}`}
               >
-                <div className="p-8 rounded-md border border-border hover-elevate active-elevate-2 transition-all flex flex-col items-center gap-4">
-                  <Icon className="w-12 h-12 text-primary" />
+                <div className="p-8 bg-white rounded-3xl border border-border shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                  <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${contact.color} mb-4 group-hover:scale-110 transition-transform`}>
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
                   <div className="space-y-1">
-                    <div className="text-sm uppercase tracking-wide text-muted-foreground">
+                    <div className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                       {contact.label}
                     </div>
-                    <div className="font-medium group-hover:text-primary transition-colors">
+                    <div className="font-semibold text-lg group-hover:text-primary transition-colors">
                       {contact.value}
                     </div>
                   </div>
@@ -112,14 +126,14 @@ export default function ContactSection() {
           })}
         </div>
 
-        <div className="contact-item pt-8">
+        <div className="contact-card pt-8">
           <Button
             size="lg"
-            onClick={() => console.log('Send message clicked')}
-            className="min-w-[200px]"
+            onClick={() => window.location.href = 'mailto:hey@ryzhov.dev'}
+            className="rounded-full px-8 bg-gradient-to-r from-primary via-accent to-secondary hover:shadow-lg hover:scale-105 transition-all text-lg"
             data-testid="button-send-message"
           >
-            Написать мне
+            Написать мне 💌
           </Button>
         </div>
       </div>

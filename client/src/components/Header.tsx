@@ -4,10 +4,12 @@ import { gsap } from 'gsap';
 export default function Header() {
   const headerRef = useRef<HTMLDivElement>(null);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 50);
       
       if (headerRef.current) {
         if (currentScrollY > lastScrollY && currentScrollY > 100) {
@@ -42,36 +44,46 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-sm border-b border-border"
+      className="fixed top-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300"
       data-testid="header-main"
     >
-      <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-        <div className="text-xl font-bold tracking-tight">
-          AR
-        </div>
+      <div
+        className={`
+          px-6 py-3 rounded-full backdrop-blur-xl border shadow-lg transition-all duration-300
+          ${scrolled 
+            ? 'bg-background/80 border-border/50' 
+            : 'bg-white/10 border-white/20'
+          }
+        `}
+      >
+        <nav className="flex items-center gap-6">
+          <div className="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            AR
+          </div>
 
-        <nav className="flex items-center gap-8">
-          <button
-            onClick={() => scrollToSection('portfolio')}
-            className="text-sm uppercase tracking-wide hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-colors"
-            data-testid="nav-portfolio"
-          >
-            Работы
-          </button>
-          <button
-            onClick={() => scrollToSection('about')}
-            className="text-sm uppercase tracking-wide hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-colors"
-            data-testid="nav-about"
-          >
-            О себе
-          </button>
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="text-sm uppercase tracking-wide hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-colors"
-            data-testid="nav-contact"
-          >
-            Контакты
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => scrollToSection('portfolio')}
+              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all"
+              data-testid="nav-portfolio"
+            >
+              Работы
+            </button>
+            <button
+              onClick={() => scrollToSection('about')}
+              className="text-sm font-medium px-4 py-2 rounded-full hover-elevate active-elevate-2 transition-all"
+              data-testid="nav-about"
+            >
+              О себе
+            </button>
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="text-sm font-medium px-4 py-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all"
+              data-testid="nav-contact"
+            >
+              Контакты
+            </button>
+          </div>
         </nav>
       </div>
     </header>
