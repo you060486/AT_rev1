@@ -1,9 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Code2, Zap, Target, TrendingUp, Heart, Coffee, Sparkles } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const rotatingPhrases = [
+  { text: 'Быстро, красиво, эффективно', icon: Sparkles, color: 'text-primary' },
+  { text: 'Фокус на результат бизнеса', icon: Sparkles, color: 'text-accent' },
+  { text: 'Конверсия и продажи', icon: Sparkles, color: 'text-secondary' }
+];
 
 const skills = [
   {
@@ -35,6 +41,7 @@ const skills = [
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -65,6 +72,15 @@ export default function AboutSection() {
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  // Rotating phrases animation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentPhraseIndex((prev) => (prev + 1) % rotatingPhrases.length);
+    }, 3000); // Change every 3 seconds
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -107,22 +123,26 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Decorative element */}
-            <div className="relative">
+            {/* Animated rotating phrase */}
+            <div className="relative min-h-[60px] flex items-center">
               <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-primary via-accent to-secondary rounded-full" />
-              <div className="pl-8 space-y-3">
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-5 h-5 text-primary" />
-                  <span className="text-sm font-medium">Быстро, красиво, эффективно</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-5 h-5 text-accent" />
-                  <span className="text-sm font-medium">Фокус на результат бизнеса</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Sparkles className="w-5 h-5 text-secondary" />
-                  <span className="text-sm font-medium">Конверсия и продажи</span>
-                </div>
+              <div className="pl-8 w-full">
+                {rotatingPhrases.map((phrase, index) => {
+                  const Icon = phrase.icon;
+                  return (
+                    <div
+                      key={index}
+                      className={`flex items-center gap-3 absolute transition-all duration-700 ${
+                        index === currentPhraseIndex
+                          ? 'opacity-100 translate-y-0'
+                          : 'opacity-0 translate-y-4 pointer-events-none'
+                      }`}
+                    >
+                      <Icon className={`w-5 h-5 ${phrase.color}`} />
+                      <span className="text-base font-semibold">{phrase.text}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
